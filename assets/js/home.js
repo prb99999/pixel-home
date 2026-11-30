@@ -97,12 +97,12 @@ const SITE_CONFIG = {
       },
     ],
   },
-  // 豆瓣封面卡：idouban + mouban 缓存（按需进入视口后加载）
+  // 豆瓣封面卡：本地托管 idouban（避免国内访问 unpkg 慢）+ mouban 缓存
   douban: {
     id: '139105239',
     profile: 'https://www.douban.com/people/139105239/',
-    css: 'https://unpkg.com/idouban@1.1.3/dist/index.css',
-    js: 'https://unpkg.com/idouban@1.1.3/dist/index.js',
+    css: '/assets/vendor/idouban/index.css',
+    js: '/assets/vendor/idouban/index.js',
     pageSize: 4,
     maxLine: 2,
     actions: ['wish', 'do', 'collect'],
@@ -987,6 +987,28 @@ function bindNavSpy() {
   window.addEventListener('hashchange', fromHash);
 }
 
+function bindHoverPreconnect() {
+  const warmed = new Set();
+  const warm = (href) => {
+    try {
+      const origin = new URL(href, location.href).origin;
+      if (origin === location.origin || warmed.has(origin)) return;
+      warmed.add(origin);
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = origin;
+      link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+    } catch (_) { /* ignore */ }
+  };
+  document.querySelectorAll('a[href^="https://"][href*=".prb9.top"]').forEach((a) => {
+    const trigger = () => warm(a.href);
+    a.addEventListener('pointerenter', trigger, { passive: true, once: true });
+    a.addEventListener('touchstart', trigger, { passive: true, once: true });
+    a.addEventListener('focus', trigger, { passive: true, once: true });
+  });
+}
+
 function bindModalsEsc() {
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -1042,6 +1064,7 @@ function init() {
   loadTradesFeed().then(bindTrades);
   bindMixtape();
   bindNavSpy();
+  bindHoverPreconnect();
   bindModalsEsc();
   bindKonami();
 }

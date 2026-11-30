@@ -26,9 +26,19 @@
   <meta name="twitter:description" content="像素风个人主页 · 工具箱、书影、Arcade 与博客" />
   <meta name="twitter:image" content="https://prb9.top/assets/img/og-card.png" />
 
-  <link rel="preload" href="/assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/fusion-pixel-core.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/pixel-base.css" />
   <link rel="stylesheet" href="/assets/css/home.css" />
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": { "href_matches": "/blog/*" },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
   <script defer src="/assets/js/home.js"></script>
 </head>
 <body>
@@ -170,7 +180,7 @@
             <span class="map-rail" aria-hidden="true"></span>
             <a class="map-node tools" href="https://tools.prb9.top" target="_blank" rel="noopener noreferrer" title="IT-Tools"><span class="dot"></span>TOOLS</a>
             <span class="map-rail" aria-hidden="true"></span>
-            <a class="map-node photo" href="https://photo.prb9.top" target="_blank" rel="noopener noreferrer"><span class="dot"></span>PHOTO</a>
+            <a class="map-node photo" href="https://photo.prb9.top/zh-Hans" target="_blank" rel="noopener noreferrer"><span class="dot"></span>PHOTO</a>
             <span class="map-rail" aria-hidden="true"></span>
             <a class="map-node stock" href="https://stock.prb9.top" target="_blank" rel="noopener noreferrer"><span class="dot"></span>STOCK</a>
           </div>
@@ -233,7 +243,7 @@
             <span class="slot-name">TOOLS</span>
             <span class="qty">it</span>
           </a>
-          <a class="inv-slot hue-pink" href="https://photo.prb9.top" target="_blank" rel="noopener noreferrer">
+          <a class="inv-slot hue-pink" href="https://photo.prb9.top/zh-Hans" target="_blank" rel="noopener noreferrer">
             <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v10h16V7H4zm3 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-2 7c0-1.5 1.5-2.5 3.5-2.5S12 14.5 12 16H5zm9-7h5v2h-5V9zm0 4h5v2h-5v-2z"/></svg></i>
             <span class="slot-name">PHOTO</span>
             <span class="qty">id</span>

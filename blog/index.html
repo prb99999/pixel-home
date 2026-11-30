@@ -20,9 +20,19 @@
   <meta property="og:description" content="像素风静态博客 · 存档、笔记与基建碎碎念" />
   <meta property="og:image" content="https://prb9.top/assets/img/og-card.png" />
 
-  <link rel="preload" href="/assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/fusion-pixel-core.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/pixel-base.css" />
   <link rel="stylesheet" href="/assets/css/pixel-blog.css" />
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": { "or": [{ "href_matches": "/blog/posts/*" }, { "href_matches": "/" }] },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -110,7 +120,7 @@
     async function loadPosts() {
       const list = document.getElementById('post-list');
       try {
-        const res = await fetch('/blog/posts.json', { cache: 'no-cache' });
+        const res = await fetch('/blog/posts.json');
         if (!res.ok) throw new Error('posts.json ' + res.status);
         const posts = await res.json();
         if (!Array.isArray(posts) || !posts.length) {
