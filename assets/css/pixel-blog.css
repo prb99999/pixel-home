@@ -1,32 +1,20 @@
 /*
   Pixel Home · Blog
-  与首页 index.html 共用视觉语言：Fusion Pixel + NES 暗色面板
+  与首页 index.html 共用视觉语言：Fusion Pixel（来自 pixel-base.css）+ 统一暗色像素 HUD 色板
 */
 
-@font-face {
-  font-family: "Fusion Pixel";
-  src: url("../fonts/fusion-pixel-12px-proportional-latin.ttf.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF;
-}
-@font-face {
-  font-family: "Fusion Pixel";
-  src: url("../fonts/fusion-pixel-12px-proportional-zh_hans.ttf.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
-  --bg-0: #1a1c2c;
-  --bg-1: #262b44;
-  --ink: #eaeaea;
-  --mute: #8b9bb4;
-  --green: #38b764;
-  --lime: #a7f070;
-  --cyan: #41a6f6;
-  --pink: #b55088;
-  --gold: #f4b41b;
-  --orange: #ef7d57;
-  --frame: #212123;
+  --bg-0: #101a32;
+  --bg-1: #1a2e52;
+  --ink: #f4fff8;
+  --mute: #7eb8c9;
+  --green: #2ee86c;
+  --lime: #c8ff45;
+  --cyan: #3af0ff;
+  --pink: #ff4ec8;
+  --gold: #ffdf2a;
+  --orange: #ff6a3c;
+  --frame: #0c1428;
   --font: "Fusion Pixel", "PingFang SC", "Microsoft YaHei", monospace;
 }
 

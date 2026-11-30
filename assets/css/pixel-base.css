@@ -1,0 +1,111 @@
+/*
+  Pixel Home · Shared Base Styles
+  - Single Fusion Pixel WOFF2 font (covers ASCII/Latin + Simplified Chinese)
+  - Lightweight drop-in replacement for nes.css (.nes-container / .nes-btn)
+  - Inline SVG pixel icon helper (replaces external Font Awesome CDN)
+  Font License: OFL -> /assets/fonts/OFL-fusion-pixel.txt
+*/
+
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("/assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf.woff2") format("woff2");
+  font-display: swap;
+}
+
+.nes-container {
+  position: relative;
+  padding: 1.5rem 2rem;
+  border-color: #212529;
+  border-style: solid;
+  border-width: 4px;
+}
+
+.nes-container.is-dark {
+  position: relative;
+  margin: 4px;
+  color: #fff;
+  background-color: #212529;
+  border-color: #fff;
+}
+
+.nes-container.with-title > .title {
+  display: table;
+  padding: 0 0.5rem;
+  margin: -1.8rem 0 1rem;
+  font-size: 1rem;
+  background-color: #1a2e52;
+  color: #ffdf2a;
+}
+
+.nes-btn {
+  position: relative;
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 4px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  color: #212529;
+  background-color: #fff;
+  border: 3px solid #0d0d0f;
+  box-shadow: inset -4px -4px #adafbc;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.nes-btn:hover {
+  background-color: #e7e7e7;
+  box-shadow: inset -6px -6px #adafbc;
+}
+
+.nes-btn:active {
+  box-shadow: inset 4px 4px #adafbc;
+}
+
+.nes-btn.is-primary {
+  color: #fff;
+  background-color: #209cee;
+  box-shadow: inset -4px -4px #006bb3;
+}
+
+.nes-btn.is-primary:hover {
+  background-color: #108de0;
+  box-shadow: inset -6px -6px #006bb3;
+}
+
+.nes-btn.is-primary:active {
+  box-shadow: inset 4px 4px #006bb3;
+}
+
+.nes-btn.is-success {
+  color: #fff;
+  background-color: #92cc41;
+  box-shadow: inset -4px -4px #4aa52e;
+}
+
+.nes-btn.is-success:hover {
+  background-color: #76c442;
+  box-shadow: inset -6px -6px #4aa52e;
+}
+
+.nes-btn.is-success:active {
+  box-shadow: inset 4px 4px #4aa52e;
+}
+
+i.ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+i.ico svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  display: block;
+}

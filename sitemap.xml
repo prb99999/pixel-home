@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://prb9.top/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://prb9.top/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prb9.top/blog/posts/fighting-market-thoughts.html</loc>
+    <lastmod>2026-07-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://prb9.top/blog/posts/lightweight-static-blog.html</loc>
+    <lastmod>2026-07-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://prb9.top/blog/posts/hello-pixel.html</loc>
+    <lastmod>2026-07-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset>
