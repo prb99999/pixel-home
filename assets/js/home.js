@@ -23,12 +23,12 @@ const SITE_CONFIG = {
   },
   // 名字下面状态框：写日常 / 心情 / 在干什么（轮播）
   statusLines: [
-    '沪指失手 3900，刷新也回不去档。',
-    '快五千家飘绿，红的都不好意思抬头。',
-    '放量了倒是放量了，方向不太礼貌。',
-    '美联储还没开口，A股先替它躺好了。',
-    '支撑位一个个破，跟打地鼠似的。',
-    '先别看盘了，去 ARCADE 喂会儿宠物。',
+    '新玩家入场：是个女儿，全站切换喜庆模式。',
+    '今天起存档点 +1，职位更新为 DAD MODE。',
+    '玫瑰金 HUD 已点亮，彩屑为她飘一下午。',
+    '奶瓶冷却好了吗？先去 ARCADE 喂会儿 RIBBON。',
+    '盘面先放放，女儿的掉落才是 SSR。',
+    '派对模式进行中：欢迎来访，别空手走。',
   ],
   tradesFallback: [],
   tradesPreview: 5,
@@ -273,10 +273,10 @@ function renderExp(days, hours, mins) {
   const nums = document.getElementById('exp-nums');
   const fill = document.getElementById('exp-fill');
   const caption = document.getElementById('exp-caption');
-  if (badge) badge.textContent = `LV.${lv}`;
+  if (badge) badge.textContent = `DAD.${lv}`;
   if (nums) nums.textContent = `${exp} / ${need}`;
   if (fill) fill.style.width = `${pct}%`;
-  if (caption) caption.textContent = `EXP · DAY ${lv}`;
+  if (caption) caption.textContent = `EXP · DAY ${lv} · GIRL`;
 }
 
 function feedUrls(key, fallback) {
@@ -408,10 +408,10 @@ function renderLaunchLabel() {
 function updateSky() {
   const h = new Date().getHours();
   let state;
-  if (h >= 5 && h < 11) state = { icon: '🌤', text: 'MORNING QUEST' };
-  else if (h >= 11 && h < 17) state = { icon: '☀', text: 'DAYTIME' };
-  else if (h >= 17 && h < 20) state = { icon: '🌇', text: 'DUSK SAVE' };
-  else state = { icon: '🌙', text: 'NIGHT RAID' };
+  if (h >= 5 && h < 11) state = { icon: '🎀', text: 'MORNING PARTY' };
+  else if (h >= 11 && h < 17) state = { icon: '☀', text: 'GIRL DAY' };
+  else if (h >= 17 && h < 20) state = { icon: '🌇', text: 'DUSK LULLABY' };
+  else state = { icon: '🌙', text: 'NIGHT WATCH' };
   const skyIcon = document.getElementById('sky-icon');
   const skyText = document.getElementById('sky-text');
   if (skyIcon) skyIcon.textContent = state.icon;
@@ -653,7 +653,7 @@ function renderCosmos() {
 }
 
 const PET_KEY = 'pixel-home-pet-v1';
-const PET_FACES = { happy: '👾', hungry: '😿', sleepy: '😴', play: '🕹️' };
+const PET_FACES = { happy: '🎀', hungry: '🍼', sleepy: '😴', play: '🧸' };
 
 function loadPet() {
   try {
@@ -697,7 +697,7 @@ function renderPet() {
   if (face) face.textContent = PET_FACES[mood] || PET_FACES.happy;
   if (line) {
     line.textContent = `饱食 ${Math.round(100 - state.hunger)} · 心情 ${Math.round(state.mood)} · ${
-      mood === 'hungry' ? '想吃像素粮' : mood === 'sleepy' ? '有点困…' : '状态良好'
+      mood === 'hungry' ? '想喝奶了' : mood === 'sleepy' ? '想听摇篮曲…' : '派对状态良好'
     }`;
   }
 }
@@ -725,16 +725,16 @@ function petAct(kind) {
 }
 
 const ORACLE_POOL = [
-  { r: 'N', t: '今天适合整理桌面与未读邮件。' },
-  { r: 'N', t: '水位平稳，按原计划推进即可。' },
-  { r: 'N', t: '少刷一会短视频，多走路十分钟。' },
-  { r: 'R', t: '会碰到一份刚好用得上的资料。' },
+  { r: 'N', t: '今天适合把客厅收成温柔的小据点。' },
+  { r: 'N', t: '水位平稳，先陪女儿睡个安稳觉。' },
+  { r: 'N', t: '少刷一会短视频，多走走晒晒太阳。' },
+  { r: 'R', t: '会碰到一句刚好暖心的祝福。' },
   { r: 'R', t: '晚上歌单运气不错，允许自己放松。' },
   { r: 'R', t: '小工具派上用场的一天，记得备份。' },
-  { r: 'SR', t: '卡点之事将松动：试一次不同切法。' },
-  { r: 'SR', t: '有人想听听你的近况，回一句就好。' },
-  { r: 'SSR', t: '隐藏存档点出现：你会想起一件该完成的事。' },
-  { r: 'SSR', t: '稀有掉落：好运偏袒动手的人。' },
+  { r: 'SR', t: '卡点之事将松动：试一次更温柔的切法。' },
+  { r: 'SR', t: '有人想听听你当爸爸的近况，回一句就好。' },
+  { r: 'SSR', t: '隐藏存档点出现：新玩家已加入派对。' },
+  { r: 'SSR', t: '稀有掉落：千金入场，好运拉满。' },
 ];
 
 function dayKey(d = new Date()) {

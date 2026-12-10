@@ -4,17 +4,18 @@
 */
 
 :root {
-  --bg-0: #101a32;
-  --bg-1: #1a2e52;
-  --ink: #f4fff8;
-  --mute: #7eb8c9;
-  --green: #2ee86c;
-  --lime: #c8ff45;
-  --cyan: #3af0ff;
-  --pink: #ff4ec8;
-  --gold: #ffdf2a;
-  --orange: #ff6a3c;
-  --frame: #0c1428;
+  /* 与首页同步：喜庆小公主色板 */
+  --bg-0: #2a1420;
+  --bg-1: #3f1f30;
+  --ink: #fff6f9;
+  --mute: #e7a8bc;
+  --green: #7dffb3;
+  --lime: #ffd0e2;
+  --cyan: #ff8eb5;
+  --pink: #ff5c9a;
+  --gold: #ffd36a;
+  --orange: #ff8f6b;
+  --frame: #1a0c14;
   --font: "Fusion Pixel", "PingFang SC", "Microsoft YaHei", monospace;
 }
 
@@ -33,12 +34,12 @@ body {
   background-color: var(--bg-0);
   background-image:
     radial-gradient(1px 1px at 18px 28px, rgba(255,255,255,0.45), transparent),
-    radial-gradient(1px 1px at 90px 80px, rgba(167, 240, 112, 0.55), transparent),
-    radial-gradient(1px 1px at 160px 40px, rgba(65, 166, 246, 0.55), transparent),
-    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(65, 166, 246, 0.16), transparent 58%),
-    radial-gradient(ellipse 40% 28% at 100% 100%, rgba(181, 80, 136, 0.12), transparent 50%),
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    radial-gradient(1px 1px at 90px 80px, rgba(255, 211, 106, 0.55), transparent),
+    radial-gradient(1px 1px at 160px 40px, rgba(255, 142, 181, 0.6), transparent),
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(255, 92, 154, 0.2), transparent 58%),
+    radial-gradient(ellipse 40% 28% at 100% 100%, rgba(255, 211, 106, 0.14), transparent 50%),
+    linear-gradient(rgba(255,142,181,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,142,181,0.03) 1px, transparent 1px);
   background-size: 220px 200px, 220px 200px, 220px 200px, auto, auto, 32px 32px, 32px 32px;
   image-rendering: auto;
 }
@@ -86,7 +87,7 @@ button, input, .nes-btn { font-family: var(--font) !important; }
 .brand h1 {
   margin: 0;
   font-size: clamp(14px, 1.6vw, 20px);
-  color: var(--lime);
+  color: var(--pink);
   text-shadow: 3px 3px 0 #0d0d0f;
   white-space: nowrap;
 }
@@ -110,15 +111,17 @@ button, input, .nes-btn { font-family: var(--font) !important; }
   box-shadow: 3px 3px 0 #0d0d0f;
   flex-shrink: 0;
 }
-.topnav a:hover,
-.topnav a.is-active {
+.topnav a:hover {
   color: var(--lime) !important;
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #0d0d0f;
 }
 .topnav a.is-active {
-  background: #1a2035;
-  border-color: var(--cyan);
+  background: var(--pink);
+  color: #fff !important;
+  border-color: #0d0d0f;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #0d0d0f;
 }
 
 .panel {
@@ -411,5 +414,10 @@ html { color-scheme: dark; scrollbar-color: var(--gold) var(--bg-0); }
   background: var(--gold);
   border: 3px solid var(--bg-0);
 }
-.panel { box-shadow: 5px 5px 0 #050814; }
-.topbar { box-shadow: 0 0 0 3px var(--gold), 5px 5px 0 #050814; }
+.panel { box-shadow: 5px 5px 0 #14080e; }
+.topbar {
+  box-shadow: 0 0 0 3px var(--gold), 5px 5px 0 #14080e;
+  background:
+    linear-gradient(90deg, rgba(255, 92, 154, 0.16), transparent 36%),
+    var(--frame);
+}
