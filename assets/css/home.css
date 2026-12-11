@@ -1,22 +1,26 @@
 :root {
-  --bg-0: #101a32;
-  --bg-1: #1a2e52;
-  --ink: #f4fff8;
-  --mute: #7eb8c9;
-  --green: #2ee86c;
-  --lime: #c8ff45;
-  --cyan: #3af0ff;
-  --pink: #ff4ec8;
-  --gold: #ffdf2a;
-  --orange: #ff6a3c;
-  --frame: #0c1428;
-  --line: #3d5a88;
-  --well: #0f1c33;
-  --well-2: #152848;
-  --bar-g: #148a42;
-  --bar-c: #0e8aa0;
-  --bar-y: #c9a00e;
+  /* 喜庆小公主色板：莓红夜色 + 玫瑰金 + 蜜桃粉 */
+  --bg-0: #2a1420;
+  --bg-1: #3f1f30;
+  --ink: #fff6f9;
+  --mute: #e7a8bc;
+  --green: #7dffb3;
+  --lime: #ffd0e2;
+  --cyan: #ff8eb5;
+  --pink: #ff5c9a;
+  --gold: #ffd36a;
+  --orange: #ff8f6b;
+  --frame: #1a0c14;
+  --line: #8b4a66;
+  --well: #241018;
+  --well-2: #3a1a28;
+  --bar-g: #2e9a62;
+  --bar-c: #c24e78;
+  --bar-y: #c99a2a;
   --font: "Fusion Pixel", "PingFang SC", "Microsoft YaHei", monospace;
+  --party-a: #ff8eb5;
+  --party-b: #ffd36a;
+  --party-c: #ffc4d8;
 }
 
 * { box-sizing: border-box; }
@@ -33,9 +37,9 @@ body {
   font-smooth: never;
   background-color: var(--bg-0);
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% -5%, rgba(58, 240, 255, 0.28), transparent 55%),
-    radial-gradient(ellipse 50% 35% at 100% 80%, rgba(255, 78, 200, 0.22), transparent 50%),
-    radial-gradient(ellipse 40% 30% at 0% 100%, rgba(200, 255, 69, 0.16), transparent 45%),
+    radial-gradient(ellipse 90% 50% at 50% -5%, rgba(255, 92, 154, 0.34), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 100% 80%, rgba(255, 211, 106, 0.22), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 0% 100%, rgba(255, 196, 216, 0.18), transparent 45%),
     linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
   background-size: auto, auto, auto, 10px 10px, 10px 10px;
@@ -1417,7 +1421,11 @@ footer.site-foot .mail:hover { color: var(--lime) !important; }
   .save-lamp,
   .char-plate .online::before,
   .pet-sprite,
-  footer.site-foot .coin { animation: none; }
+  footer.site-foot .coin,
+  body::after,
+  .party-banner::before,
+  .party-banner::after,
+  .party-banner .party-badge { animation: none; }
 }
 
 /* ========== HUD polish ==========
@@ -1439,14 +1447,14 @@ body {
   background-color: var(--bg-0);
   background-image:
     radial-gradient(1px 1px at 18px 28px, rgba(255,255,255,0.55), transparent),
-    radial-gradient(1px 1px at 86px 110px, rgba(255,255,255,0.28), transparent),
-    radial-gradient(1.5px 1.5px at 150px 64px, rgba(200,255,69,0.75), transparent),
-    radial-gradient(1px 1px at 40px 150px, rgba(58,240,255,0.7), transparent),
-    radial-gradient(1px 1px at 200px 40px, rgba(255,78,200,0.55), transparent),
-    radial-gradient(ellipse 72% 38% at 50% -12%, rgba(58, 240, 255, 0.16), transparent 60%),
-    radial-gradient(ellipse 28% 22% at 100% 100%, rgba(255, 78, 200, 0.1), transparent 55%),
-    linear-gradient(rgba(58, 240, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(58, 240, 255, 0.028) 1px, transparent 1px);
+    radial-gradient(1px 1px at 86px 110px, rgba(255,211,106,0.45), transparent),
+    radial-gradient(1.5px 1.5px at 150px 64px, rgba(255,208,226,0.8), transparent),
+    radial-gradient(1px 1px at 40px 150px, rgba(255,142,181,0.75), transparent),
+    radial-gradient(1px 1px at 200px 40px, rgba(255,92,154,0.6), transparent),
+    radial-gradient(ellipse 72% 38% at 50% -12%, rgba(255, 92, 154, 0.22), transparent 60%),
+    radial-gradient(ellipse 28% 22% at 100% 100%, rgba(255, 211, 106, 0.14), transparent 55%),
+    linear-gradient(rgba(255, 142, 181, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 142, 181, 0.035) 1px, transparent 1px);
   background-size:
     220px 200px, 220px 200px, 220px 200px, 220px 200px, 220px 200px,
     auto, auto, 32px 32px, 32px 32px;
@@ -1458,7 +1466,28 @@ body::before {
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(0, 0, 0, 0.42) 100%);
+  background: radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(28, 8, 16, 0.48) 100%);
+}
+/* 飘落的彩屑 / 小小心心（纯 CSS 庆祝层） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.85;
+  background-image:
+    radial-gradient(circle, var(--party-b) 1.5px, transparent 2px),
+    radial-gradient(circle, var(--party-a) 1.5px, transparent 2px),
+    radial-gradient(circle, var(--party-c) 1.2px, transparent 2px),
+    radial-gradient(circle, #fff 1px, transparent 1.5px);
+  background-size: 90px 140px, 120px 160px, 70px 110px, 150px 180px;
+  background-position: 0 0, 40px 20px, 10px 60px, 80px 30px;
+  animation: confetti-drift 18s steps(36) infinite;
+}
+@keyframes confetti-drift {
+  0% { background-position: 0 0, 40px 20px, 10px 60px, 80px 30px; }
+  100% { background-position: 0 140px, 40px 180px, 10px 170px, 80px 210px; }
 }
 
 a:focus-visible,
@@ -1495,13 +1524,93 @@ button:focus-visible {
   z-index: 40;
   padding: 8px 10px;
   background:
-    linear-gradient(90deg, rgba(200, 255, 69, 0.1), transparent 32%),
+    linear-gradient(90deg, rgba(255, 92, 154, 0.18), transparent 36%),
+    linear-gradient(270deg, rgba(255, 211, 106, 0.12), transparent 28%),
     var(--frame);
-  box-shadow: 0 0 0 3px var(--gold), 6px 6px 0 #050814;
+  box-shadow: 0 0 0 3px var(--gold), 6px 6px 0 #14080e;
 }
 .brand h1 {
   font-size: 24px;
   letter-spacing: 1px;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 #0d0d0f, 0 0 12px rgba(255, 92, 154, 0.35);
+}
+
+/* 全站庆祝条：女儿降临 */
+.party-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background:
+    linear-gradient(90deg, rgba(255, 92, 154, 0.28), rgba(255, 211, 106, 0.18) 55%, rgba(255, 196, 216, 0.2)),
+    var(--bg-1);
+  border: 4px solid #0d0d0f;
+  box-shadow: 0 0 0 3px var(--pink), 5px 5px 0 #14080e;
+  position: relative;
+  overflow: hidden;
+}
+.party-banner::before,
+.party-banner::after {
+  content: "★";
+  position: absolute;
+  color: var(--gold);
+  font-size: 18px;
+  animation: bob 1.4s steps(2) infinite;
+  opacity: 0.9;
+}
+.party-banner::before { left: 10px; top: 8px; }
+.party-banner::after { right: 12px; bottom: 8px; animation-delay: 0.35s; }
+.party-banner .party-kicker {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.party-banner .party-title {
+  margin: 4px 0 0;
+  font-size: clamp(18px, 2.4vw, 26px);
+  color: #fff;
+  text-shadow: 3px 3px 0 #0d0d0f;
+  letter-spacing: 0.04em;
+}
+.party-banner .party-copy {
+  margin: 6px 0 0;
+  color: var(--mute);
+  font-size: 13px;
+  max-width: 42em;
+  line-height: 1.55;
+}
+.party-banner .party-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 108px;
+  padding: 10px 12px;
+  background: var(--pink);
+  color: #fff;
+  border: 3px solid #0d0d0f;
+  box-shadow: 3px 3px 0 #14080e;
+  text-align: center;
+  animation: party-pulse 1.8s steps(2) infinite;
+}
+.party-banner .party-badge strong {
+  font-size: 14px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+}
+.party-banner .party-badge span {
+  font-size: 11px;
+  color: #fff0f5;
+}
+@keyframes party-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 .meta-chips {
   gap: 0;
@@ -1525,10 +1634,14 @@ button:focus-visible {
 }
 .topnav a.is-on,
 .topnav a.is-on:hover {
-  background: var(--lime);
-  color: #0d0d0f !important;
+  background: var(--pink);
+  color: #fff !important;
   transform: none;
-  box-shadow: 2px 2px 0 #050814;
+  box-shadow: 2px 2px 0 #14080e;
+}
+.trait.pink {
+  background: var(--pink);
+  color: #fff;
 }
 
 .nes-container.panel {
@@ -1806,6 +1919,13 @@ footer.site-foot {
 @media (prefers-reduced-motion: reduce) {
   #dialog-text::after,
   .tape-window .tape-reel { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .party-banner { padding: 12px 12px 14px; }
+  .party-banner::before,
+  .party-banner::after { display: none; }
+  .party-banner .party-badge { width: 100%; }
 }
 
 /* Optimizations: clickable weather chip, keyboard-accessible mixtape buttons, focus rings */
