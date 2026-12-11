@@ -27,8 +27,43 @@
   <meta name="twitter:image" content="https://prb9.top/assets/img/og-card.png" />
 
   <link rel="preload" href="/assets/fonts/fusion-pixel-core.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/pixel-base.css?v=girl-1" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=girl-1" />
+  <link rel="stylesheet" href="/assets/css/pixel-base.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/home-girl.css?v=2" />
+  <!-- Critical party palette: survives stale edge caches of old home.css -->
+  <style id="party-critical">
+    :root {
+      --bg-0: #2a1420 !important;
+      --bg-1: #3f1f30 !important;
+      --ink: #fff6f9 !important;
+      --mute: #e7a8bc !important;
+      --lime: #ffd0e2 !important;
+      --cyan: #ff8eb5 !important;
+      --pink: #ff5c9a !important;
+      --gold: #ffd36a !important;
+      --frame: #1a0c14 !important;
+      --line: #8b4a66 !important;
+      --well: #241018 !important;
+      --well-2: #3a1a28 !important;
+      --party-a: #ff8eb5;
+      --party-b: #ffd36a;
+      --party-c: #ffc4d8;
+    }
+    body {
+      background-color: #2a1420 !important;
+      color: #fff6f9 !important;
+    }
+    .brand h1 { color: #ff5c9a !important; }
+    .party-banner {
+      display: flex !important;
+      background: linear-gradient(90deg, rgba(255,92,154,.28), rgba(255,211,106,.18) 55%, rgba(255,196,216,.2)), #3f1f30 !important;
+      border: 4px solid #0d0d0f !important;
+      box-shadow: 0 0 0 3px #ff5c9a, 5px 5px 0 #14080e !important;
+      margin: 0 0 12px !important;
+      padding: 12px 14px !important;
+    }
+    .party-badge { background: #ff5c9a !important; color: #fff !important; }
+    meta[name="theme-color"] { color: #2a1420; }
+  </style>
   <script type="speculationrules">
     {
       "prerender": [
@@ -39,7 +74,7 @@
       ]
     }
   </script>
-  <script defer src="/assets/js/home.js?v=girl-1"></script>
+  <script defer src="/assets/js/home-girl.js?v=2"></script>
 </head>
 <body>
   <div class="wrap">
